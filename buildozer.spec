@@ -1,74 +1,54 @@
 [app]
 
-# Название приложения
+# Название приложения (без чужих торговых марок вроде "Flappy Bird")
 title = Flappy
 
-# Имя пакета (латиница, без пробелов)
+# Имя пакета и уникальный домен
 package.name = flappybird
-
-# Уникальный идентификатор (замени на свой ник/домен)
 package.domain = com.egorbabich
 
-# Исходники лежат в текущей папке
+# Исходники в текущей папке
 source.dir = .
 
-# Какие файлы включать в APK
+# Какие файлы включать
 source.include_exts = py,png,jpg,kv,atlas,wav,ogg,ttf
-
-# Что исключить из сборки
 source.exclude_dirs = .venv,__pycache__,.git,bin,build,.github
 
-# Версия приложения
+# Версия
 version = 0.1
 
-# Зависимости Python
+# Зависимости
 requirements = python3,kivy
 
-# Портретная ориентация
+# Портретная ориентация и полный экран
 orientation = portrait
-
-# Полный экран
 fullscreen = 1
 
-# --- Настройки Android ---
-
-# Целевая версия Android API
+# --- Android SDK / NDK ---
 android.api = 34
-
-# Минимальная версия Android
 android.minapi = 21
-
-# Стабильная версия build-tools (вместо нестабильной 38.0.0rc2)
 android.build_tools_version = 34.0.0
-
-# Автоматически принимать лицензии SDK
 android.accept_sdk_license = True
-
-# Не пытаться обновлять/доустанавливать SDK внутри Buildozer
-# (пакеты уже установлены шагом workflow через android-actions/setup-android)
 android.skip_update = True
 
-# Путь к системному Android SDK на GitHub Actions
+# Системный SDK/NDK на GitHub Actions (устанавливаются в workflow)
 android.sdk_path = /usr/local/lib/android/sdk
+android.ndk_path = /usr/local/lib/android/sdk/ndk/28.2.13676358
 
-# Архитектура (обязательно 64-bit для RuStore)
+# Архитектура и разрешения
 android.archs = arm64-v8a
-
-# Разрешения
 android.permissions = INTERNET
 
-# --- Для будущей release-подписи (пока закомментировано) ---
-# android.signing_key_store = release.keystore
-# android.signing_key_alias = production
-# android.signing_key_store_password = %(env_KEYSTORE_PASSWORD)s
-# android.signing_key_password = %(env_KEY_PASSWORD)s
-# android.release_artifact = apk
+# --- Подпись release APK ---
+# Пароли берутся из GitHub Secrets (KEYSTORE_PASSWORD и KEY_PASSWORD)
+android.release_artifact = apk
+android.signing_key_store = release.keystore
+android.signing_key_alias = production
+android.signing_key_store_password = %(env_KEYSTORE_PASSWORD)s
+android.signing_key_password = %(env_KEY_PASSWORD)s
 
 
 [buildozer]
 
-# Уровень логов (2 = подробно)
 log_level = 2
-
-# Предупреждать при запуске от root
 warn_on_root = 1
