@@ -1,59 +1,63 @@
 [app]
 
-# Название приложения (то, что увидят пользователи)
+# Название приложения
 title = Flappy
 
 # Имя пакета (латиница, без пробелов)
 package.name = flappybird
 
-# Уникальный домен-идентификатор (поменяй на свой ник/название)
+# Уникальный идентификатор (замени на свой ник/домен)
 package.domain = com.egorbabich
 
-# Где лежат исходники (точка = текущая папка)
+# Исходники лежат в текущей папке
 source.dir = .
 
-# Какие файлы брать в сборку
+# Какие файлы включать в APK
 source.include_exts = py,png,jpg,kv,atlas,wav,ogg,ttf
 
-# Что исключить из сборки (чтобы .venv и мусор не попали в APK)
+# Что исключить из сборки
 source.exclude_dirs = .venv,__pycache__,.git,bin,build,.github
 
 # Версия приложения
 version = 0.1
 
-# Зависимости Python (Kivy подтянет свои библиотеки сам)
+# Зависимости Python
 requirements = python3,kivy
 
-# Ориентация экрана: портрет (вертикально)
+# Портретная ориентация
 orientation = portrait
 
-# Полноэкранный режим
+# Полный экран
 fullscreen = 1
 
-# --- Исправление ошибки сборки Android SDK ---
+# --- Настройки Android ---
 
-# Стабильная версия API Android
+# Целевая версия Android API
 android.api = 34
 
-# Минимальная поддерживаемая версия Android
+# Минимальная версия Android
 android.minapi = 21
 
-# Явно задаём стабильную версию build-tools (вместо нестабильной 38.0.0rc2)
+# Стабильная версия build-tools (вместо нестабильной 38.0.0rc2)
 android.build_tools_version = 34.0.0
 
-# Автоматически принимать лицензии Android SDK
+# Автоматически принимать лицензии SDK
 android.accept_sdk_license = True
 
-# Не обновлять SDK автоматически (чтобы не тянуло rc-версии)
+# Не пытаться обновлять/доустанавливать SDK внутри Buildozer
+# (пакеты уже установлены шагом workflow через android-actions/setup-android)
 android.skip_update = True
 
-# 64-битная архитектура (обязательно для RuStore и современных устройств)
+# Путь к системному Android SDK на GitHub Actions
+android.sdk_path = /usr/local/lib/android/sdk
+
+# Архитектура (обязательно 64-bit для RuStore)
 android.archs = arm64-v8a
 
-# Разрешения (для офлайн-игры интернет не обязателен)
+# Разрешения
 android.permissions = INTERNET
 
-# --- Для будущей подписи release APK (пока закомментировано) ---
+# --- Для будущей release-подписи (пока закомментировано) ---
 # android.signing_key_store = release.keystore
 # android.signing_key_alias = production
 # android.signing_key_store_password = %(env_KEYSTORE_PASSWORD)s
@@ -63,7 +67,7 @@ android.permissions = INTERNET
 
 [buildozer]
 
-# Подробность логов (2 = подробно)
+# Уровень логов (2 = подробно)
 log_level = 2
 
 # Предупреждать при запуске от root

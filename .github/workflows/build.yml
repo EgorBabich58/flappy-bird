@@ -25,22 +25,21 @@ jobs:
       - name: Setup Android SDK
         uses: android-actions/setup-android@v3
         with:
-          packages: ''  # Не устанавливаем ничего автоматически
+          packages: ''
 
-      - name: Install Android build-tools and accept licenses
+      - name: Install Android SDK packages and accept licenses
         run: |
-          # Принимаем все лицензии
+          sudo chmod -R a+rwX "$ANDROID_SDK_ROOT"
           yes | sdkmanager --licenses || true
-          # Устанавливаем стабильные build-tools (34.0.0)
-          sdkmanager "build-tools;34.0.0"
-          # Проверяем, что aidl появился
-          ls -la $ANDROID_SDK_ROOT/build-tools/34.0.0/aidl
+          sdkmanager "platform-tools" "platforms;android-34" "build-tools;34.0.0" "ndk;28.2.13676358"
+          ls -la "$ANDROID_SDK_ROOT/build-tools/34.0.0/aidl"
+          ls -la "$ANDROID_SDK_ROOT/ndk/28.2.13676358"
 
       - name: Install system dependencies
         run: |
           sudo apt-get update
           sudo apt-get install -y \
-            build-essential git zip unzip autoconf libtool pkg-config \
+            build-essential git zip unzip autoconf automake libtool pkg-config \
             zlib1g-dev libncurses5-dev libncursesw5-dev libtinfo5 cmake \
             libffi-dev libssl-dev
 
