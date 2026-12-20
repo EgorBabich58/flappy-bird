@@ -22,6 +22,20 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
+      - name: Setup Android SDK
+        uses: android-actions/setup-android@v3
+        with:
+          packages: ''  # Не устанавливаем ничего автоматически
+
+      - name: Install Android build-tools and accept licenses
+        run: |
+          # Принимаем все лицензии
+          yes | sdkmanager --licenses || true
+          # Устанавливаем стабильные build-tools (34.0.0)
+          sdkmanager "build-tools;34.0.0"
+          # Проверяем, что aidl появился
+          ls -la $ANDROID_SDK_ROOT/build-tools/34.0.0/aidl
+
       - name: Install system dependencies
         run: |
           sudo apt-get update
@@ -34,16 +48,6 @@ jobs:
         run: |
           pip install --upgrade pip
           pip install buildozer cython==0.29.33
-
-      - name: Install Android build-tools and accept licenses
-        run: |
-          SDK=$HOME/.buildozer/android/platform/android-sdk
-          # Принимаем все лицензии
-          yes | $SDK/tools/bin/sdkmanager --sdk_root=$SDK --licenses || true
-          # Устанавливаем стабильные build-tools
-          $SDK/tools/bin/sdkmanager --sdk_root=$SDK "build-tools;34.0.0"
-          # Проверяем, что aidl появился
-          ls -la $SDK/build-tools/34.0.0/aidl
 
       - name: Build with Buildozer
         run: buildozer -v android debug
