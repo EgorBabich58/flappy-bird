@@ -1,4 +1,4 @@
-name: Build APK
+name: Build Release APK
 
 on:
   push:
@@ -27,19 +27,16 @@ jobs:
         with:
           packages: ''
 
-      - name: Install Android SDK packages and accept licenses
+      - name: Install Android SDK packages
         run: |
           sudo chmod -R a+rwX "$ANDROID_SDK_ROOT"
           yes | sdkmanager --licenses || true
           sdkmanager "platform-tools" "platforms;android-34" "build-tools;34.0.0" "ndk;28.2.13676358"
-          ls -la "$ANDROID_SDK_ROOT/build-tools/34.0.0/aidl"
-          ls -la "$ANDROID_SDK_ROOT/ndk/28.2.13676358"
 
       - name: Create legacy sdkmanager symlink for Buildozer
         run: |
           mkdir -p "$ANDROID_SDK_ROOT/tools/bin"
           ln -sf "$ANDROID_SDK_ROOT/cmdline-tools/latest/bin/sdkmanager" "$ANDROID_SDK_ROOT/tools/bin/sdkmanager"
-          ls -la "$ANDROID_SDK_ROOT/tools/bin/sdkmanager"
 
       - name: Install system dependencies
         run: |
@@ -54,11 +51,19 @@ jobs:
           pip install --upgrade pip
           pip install buildozer cython==0.29.33
 
-      - name: Build with Buildozer
-        run: buildozer -v android debug
+      - name: Decode keystore
+        run: echo "${{ secrets.KEYSTORE_BASE64 }}" | base64 -d > release.keystore
 
-      - name: Upload APK
+      - name: Build Release APK
+        env:
+          P4A_RELEASE_KEYSTORE: ${{ github.workspace }}/release.keystore
+          P4A_RELEASE_KEYSTORE_PASSWD: ${{ secrets.KEYSTORE_PASSWORD }}
+          P4A_RELEASE_KEYALIAS: production
+          P4A_RELEASE_KEYALIAS_PASSWD: ${{ secrets.KEY_PASSWORD }}
+        run: buildozer -v android release
+
+      - name: Upload Release APK
         uses: actions/upload-artifact@v4
         with:
-          name: debug-apk
+          name: release-apk
           path: bin/*.apk
